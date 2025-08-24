@@ -1,0 +1,97 @@
+/* Professional Image Gallery Styles */
+
+.image-gallery {
+  position: relative;
+}
+
+.image-card {
+  position: relative;
+  transition: all 0.3s ease;
+}
+
+/* Smooth image loading effect */
+.image-card img {
+  opacity: 0;
+  transition: opacity 0.5s ease;
+}
+
+.image-card img.loaded {
+  opacity: 1;
+}
+
+/* Professional image overlay styles */
+.image-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(
+    to bottom,
+    transparent 0%,
+    transparent 50%,
+    rgba(0, 0, 0, 0.4) 80%,
+    rgba(0, 0, 0, 0.6) 100%
+  );
+  display: flex;
+  align-items: flex-end;
+  padding: 1.5rem;
+  border-radius: 16px;
+  z-index: 2;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.image-card:hover .image-overlay {
+  opacity: 1;
+}
+
+.overlay-content {
+  color: white;
+  text-align: left;
+}
+
+.overlay-content h3 {
+  font-size: 1.1rem;
+  font-weight: 600;
+  margin: 0 0 0.25rem 0;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
+}
+
+.overlay-content p {
+  font-size: 0.85rem;
+  margin: 0;
+  opacity: 0.9;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
+}
+
+/* Responsive overlay */
+@media (max-width: 768px) {
+  .image-overlay {
+    padding: 1rem;
+    border-radius: 16px;
+  }
+  
+  .overlay-content h3 {
+    font-size: 1.1rem;
+  }
+  
+  .overlay-content p {
+    font-size: 0.85rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .image-overlay {
+    padding: 0.75rem;
+    border-radius: 12px;
+  }
+  
+  .overlay-content h3 {
+    font-size: 1rem;
+  }
+  
+  .overlay-content p {
+    font-size: 0.8rem;
+  }
+}

@@ -1,0 +1,575 @@
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 2rem;
+  padding: 2rem;
+  max-width: 1400px;
+  margin: 0 auto;
+  /* Performance optimizations */
+  will-change: transform;
+  contain: layout style paint;
+}
+
+/* Regular Card Styles */
+.product-card.regular-card {
+  background: #fff;
+  border-radius: 15px;
+  overflow: hidden;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  position: relative;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+  /* Performance optimizations */
+  will-change: transform;
+  transform: translateZ(0);
+  /* Cascade animation enhancement */
+  transform-origin: center bottom;
+  backface-visibility: hidden;
+}
+
+/* Cascade Animation Enhancement */
+.product-card.regular-card:hover {
+  transform: translateY(-8px) translateZ(0);
+  box-shadow: 0 20px 40px rgba(0,0,0,0.15), 0 0 20px rgba(255,215,0,0.1);
+  transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.product-card.regular-card:hover .product-image {
+  transform: scale(1.05);
+}
+
+.product-card.regular-card:hover .product-info {
+  background: linear-gradient(145deg, #ffffff, #fefefe);
+}
+
+/* Fast loading variant - no animations */
+.product-card.fast-load {
+  opacity: 1;
+  transform: none;
+  transition: none;
+}
+
+/* Flip Card Styles */
+.product-card.flip-card {
+  perspective: 1000px;
+  cursor: pointer;
+  height: 450px;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+.flip-card .product-card-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  text-align: center;
+  transition: transform 0.8s;
+  transform-style: preserve-3d;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  border-radius: 15px;
+}
+
+.flip-card.flipped .product-card-inner {
+  transform: rotateY(180deg);
+}
+
+.product-card-front,
+.product-card-back {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  backface-visibility: hidden;
+  border-radius: 15px;
+  overflow: hidden;
+  background: #fff;
+}
+
+.product-card-back {
+  transform: rotateY(180deg);
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  background: linear-gradient(145deg, #ffffff, #f8f8f8);
+  /* Allow vertical scrolling when content exceeds card height */
+  overflow-y: auto;
+}
+
+.product-image {
+  width: 100%;
+  height: 300px;
+  overflow: hidden;
+  position: relative;
+  padding: 0.75rem;
+  box-sizing: border-box;
+}
+
+.product-image::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0) 0%,
+    rgba(0, 0, 0, 0.2) 100%
+  );
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.product-card:hover .product-image::after {
+  opacity: 1;
+}
+
+.product-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  transition: transform 0.5s ease;
+  /* Performance optimizations */
+  will-change: transform;
+  backface-visibility: hidden;
+  transform: translateZ(0);
+}
+
+.product-card:hover .product-image img {
+  transform: scale(1.1);
+}
+
+.product-info {
+  padding: 1.5rem;
+  background: #fff;
+}
+
+.product-info h3 {
+  font-size: 1.25rem;
+  color: #333;
+  margin-bottom: 0.5rem;
+  font-weight: 600;
+}
+
+.product-variants {
+  font-size: 0.9rem;
+  color: #888;
+  text-align: center;
+  line-height: 1.4;
+}
+
+.product-variants span {
+  color: #666;
+  font-weight: 500;
+}
+
+/* Flip Card Back Details */
+.product-details {
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.product-details h3 {
+  font-size: 1.5rem;
+  color: #333;
+  margin-bottom: 1rem;
+  text-align: center;
+  background: linear-gradient(135deg, #b8860b, #daa520);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+
+.product-description h4 {
+  color: #333;
+  margin: 1rem 0 0.5rem;
+  font-size: 1.1rem;
+}
+
+.product-description ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.product-description li {
+  color: #666;
+  padding: 0.3rem 0;
+  font-size: 0.95rem;
+  position: relative;
+  padding-left: 1.5rem;
+}
+
+.product-description li::before {
+  content: '•';
+  color: #b8860b;
+  position: absolute;
+  left: 0.5rem;
+}
+
+.product-note {
+  text-align: center;
+  color: #888;
+  font-size: 0.85rem;
+  margin-top: 1rem;
+  font-style: italic;
+}
+
+.product-specs {
+  margin: 1.5rem 0;
+  padding: 1rem;
+  background: rgba(184, 134, 11, 0.05);
+  border-radius: 8px;
+}
+
+.product-specs p {
+  margin: 0.5rem 0;
+  color: #555;
+  font-size: 0.9rem;
+}
+
+.product-specs strong {
+  color: #b8860b;
+  font-weight: 600;
+}
+
+.variants-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+}
+
+.variants-list li {
+  background: linear-gradient(135deg, #b8860b20, #daa52020);
+  padding: 0.3rem 0.8rem;
+  border-radius: 15px;
+  font-size: 0.85rem;
+  color: #666;
+}
+
+.variants-list li::before {
+  display: none;
+}
+
+.product-description {
+  flex: 1 1 auto;
+  max-height: calc(100% - 4rem);
+  overflow-y: auto;
+  padding-right: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.product-description::-webkit-scrollbar {
+  width: 4px;
+}
+
+.product-description::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 2px;
+}
+
+.product-description::-webkit-scrollbar-thumb {
+  background: #b8860b;
+  border-radius: 2px;
+}
+
+.product-description::-webkit-scrollbar-thumb:hover {
+  background: #daa520;
+}
+
+/* Scrollbar styling for full details area as fallback */
+.product-details::-webkit-scrollbar { width: 4px; }
+.product-details::-webkit-scrollbar-track { background: #f1f1f1; border-radius: 2px; }
+.product-details::-webkit-scrollbar-thumb { background: #b8860b; border-radius: 2px; }
+.product-details::-webkit-scrollbar-thumb:hover { background: #daa520; }
+
+/* Enhanced Responsive Styles */
+@media (max-width: 1024px) {
+  .product-grid {
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 1.5rem;
+    padding: 1.5rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .product-grid {
+    grid-template-columns: repeat(2, 1fr);
+    padding: 1rem 0.5rem;
+    gap: 0.75rem;
+  }
+
+  .product-card.flip-card {
+    height: 320px;
+  }
+
+  .product-card.regular-card {
+    height: auto;
+  }
+
+  .product-image {
+    height: 200px;
+    padding: 0.5rem;
+  }
+
+  .product-info {
+    padding: 0.75rem;
+  }
+
+  .product-info h3 {
+    font-size: 0.95rem;
+    line-height: 1.3;
+    margin-bottom: 0.4rem;
+  }
+
+  .product-variants {
+    font-size: 0.75rem;
+    line-height: 1.2;
+  }
+
+  .product-details {
+    padding: 1rem;
+  }
+
+  .product-details h3 {
+    font-size: 1rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .product-description h4 {
+    font-size: 0.9rem;
+    margin: 0.5rem 0 0.3rem;
+  }
+
+  .product-description li {
+    font-size: 0.8rem;
+    padding: 0.15rem 0;
+    padding-left: 1.1rem;
+  }
+
+  .product-specs {
+    margin: 0.5rem 0;
+    padding: 0.5rem;
+  }
+
+  .product-specs p {
+    font-size: 0.75rem;
+    margin: 0.3rem 0;
+  }
+
+  .variants-list li {
+    font-size: 0.7rem;
+    padding: 0.15rem 0.4rem;
+  }
+
+  .flip-hint-simple {
+    margin-top: 0.4rem;
+    padding-top: 0.3rem;
+    font-size: 0.65rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .product-grid {
+    grid-template-columns: 1fr;
+    max-width: 100%;
+    margin: 0 auto;
+    padding: 0.75rem 0.5rem;
+    gap: 1rem;
+  }
+
+  .product-card.flip-card {
+    height: 300px;
+    width: 100%;
+    max-width: none;
+    margin: 0;
+  }
+
+  .product-card.regular-card {
+    width: 100%;
+    max-width: none;
+    margin: 0;
+  }
+
+  .product-image {
+    height: 180px;
+    padding: 0.4rem;
+  }
+
+  .product-info {
+    padding: 0.6rem;
+  }
+
+  .product-info h3 {
+    font-size: 0.9rem;
+    line-height: 1.2;
+    margin-bottom: 0.3rem;
+  }
+
+  .product-variants {
+    font-size: 0.7rem;
+    line-height: 1.2;
+  }
+
+  .product-details {
+    padding: 0.75rem;
+  }
+
+  .product-details h3 {
+    font-size: 0.95rem;
+    margin-bottom: 0.4rem;
+  }
+
+  .product-description {
+    max-height: calc(100% - 2rem);
+  }
+
+  .product-description h4 {
+    font-size: 0.85rem;
+    margin: 0.4rem 0 0.3rem;
+  }
+
+  .product-description li {
+    font-size: 0.75rem;
+    padding: 0.1rem 0;
+    padding-left: 1rem;
+  }
+
+  .product-specs {
+    padding: 0.4rem;
+    margin: 0.4rem 0;
+  }
+
+  .product-specs p {
+    font-size: 0.7rem;
+    margin: 0.2rem 0;
+  }
+
+  .variants-list {
+    gap: 0.2rem;
+  }
+
+  .variants-list li {
+    font-size: 0.65rem;
+    padding: 0.1rem 0.3rem;
+  }
+
+  .product-note {
+    font-size: 0.7rem;
+    margin-top: 0.4rem;
+  }
+
+  .flip-hint-simple {
+    margin-top: 0.3rem;
+    padding-top: 0.25rem;
+    font-size: 0.6rem;
+  }
+}
+
+/* Simple Flip Hint Styles */
+.flip-hint-simple {
+  margin-top: 0.75rem;
+  text-align: center;
+  color: #c9a96e;
+  font-size: 0.75rem;
+  font-weight: 400;
+  font-style: italic;
+  cursor: pointer;
+  transition: color 0.3s ease;
+  padding: 0.25rem 0;
+  border-top: 1px solid #f0f0f0;
+  margin-top: 0.75rem;
+  padding-top: 0.5rem;
+}
+
+.flip-card:hover .flip-hint-simple {
+  color: #b8860b;
+}
+
+/* Additional responsive breakpoint for very small screens */
+@media (max-width: 360px) {
+  .product-grid {
+    padding: 0.5rem 0.25rem;
+    gap: 0.75rem;
+  }
+
+  .product-card.flip-card {
+    height: 280px;
+    width: 100%;
+    max-width: none;
+  }
+
+  .product-card.regular-card {
+    width: 100%;
+    max-width: none;
+  }
+
+  .product-image {
+    height: 160px;
+    padding: 0.3rem;
+  }
+
+  .product-info {
+    padding: 0.5rem;
+  }
+
+  .product-info h3 {
+    font-size: 0.85rem;
+    line-height: 1.2;
+  }
+
+  .product-variants {
+    font-size: 0.65rem;
+  }
+
+  .product-details {
+    padding: 0.6rem;
+  }
+
+  .product-details h3 {
+    font-size: 0.9rem;
+  }
+
+  .product-description h4 {
+    font-size: 0.8rem;
+  }
+
+  .product-description li {
+    font-size: 0.7rem;
+  }
+
+  .product-specs p {
+    font-size: 0.65rem;
+  }
+
+  .variants-list li {
+    font-size: 0.6rem;
+  }
+
+  .flip-hint-simple {
+    font-size: 0.55rem;
+  }
+}
+
+/* Responsive Simple Flip Hint */
+@media (max-width: 768px) {
+  .flip-hint-simple {
+    margin-top: 0.5rem;
+    padding-top: 0.4rem;
+    font-size: 0.7rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .flip-hint-simple {
+    margin-top: 0.4rem;
+    padding-top: 0.35rem;
+    font-size: 0.65rem;
+  }
+} 
