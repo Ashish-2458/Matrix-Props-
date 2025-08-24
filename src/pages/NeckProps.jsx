@@ -3,17 +3,17 @@ import ProductGrid from '../components/ProductGrid';
 import '../styles/CategoryPage.css';
 import '../styles/ImageGallery.css';
 
-// Import neck prop images
-import neck1 from '../assets/neck prop/image.png';
-import neck2 from '../assets/neck prop/imagen1.png';
-import neck3 from '../assets/neck prop/image5.jpeg';
-import neck4 from '../assets/neck prop/n4.png';
+// Neck prop images - using public folder paths
+const neck1 = '/assets/neck prop/image.png';
+const neck2 = '/assets/neck prop/imagen1.png';
+const neck3 = '/assets/neck prop/image5.jpeg';
+const neck4 = '/assets/neck prop/n4.png';
 
-// Import other neck props images
-import otherN1 from '../assets/neck prop/otherN1.jpeg';
-import otherN2 from '../assets/neck prop/otherN2.jpeg';
-import otherN3 from '../assets/neck prop/otherN3.jpeg';
-import otherN4 from '../assets/neck prop/otherN4.jpeg';
+// Other neck props images
+const otherN1 = '/assets/neck prop/otherN1.jpeg';
+const otherN2 = '/assets/neck prop/otherN2.jpeg';
+const otherN3 = '/assets/neck prop/otherN3.jpeg';
+const otherN4 = '/assets/neck prop/otherN4.jpeg';
 
 const categories = {
   'neck-busts': {

@@ -3,15 +3,15 @@ import { motion, AnimatePresence } from 'framer-motion';
 import ProductGrid from '../components/ProductGrid';
 import '../styles/CategoryPage.css';
 
-// Import bracelet images
-import bracelet1 from '../assets/bracelets/image3.png';
-import bracelet2 from '../assets/bracelets/imageb1.png';
-import bracelet3 from '../assets/bracelets/imageb2.png';
-import bracelet4 from '../assets/bracelets/brac4.png';
-import bracelet5 from '../assets/bracelets/image01.png';
-import bracelet6 from '../assets/bracelets/image02.jpeg';
-import bracelet7 from '../assets/bracelets/image03.jpeg';
-import bracelet8 from '../assets/bracelets/image04.jpeg';
+// Bracelet images - using public folder paths
+const bracelet1 = '/assets/bracelets/image3.png';
+const bracelet2 = '/assets/bracelets/imageb1.png';
+const bracelet3 = '/assets/bracelets/imageb2.png';
+const bracelet4 = '/assets/bracelets/brac4.png';
+const bracelet5 = '/assets/bracelets/image01.png';
+const bracelet6 = '/assets/bracelets/image02.jpeg';
+const bracelet7 = '/assets/bracelets/image03.jpeg';
+const bracelet8 = '/assets/bracelets/image04.jpeg';
 
 const categories = {
   'bracelet-props': {

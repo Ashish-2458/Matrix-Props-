@@ -4,17 +4,17 @@ import ProductGrid from '../components/ProductGrid';
 import '../styles/CategoryPage.css';
 import '../styles/ImageGallery.css';
 
-// Import ring images
-import ring1 from '../assets/ring/image1.png';
-import ring2 from '../assets/ring/image2.png';
-import ring5 from '../assets/ring/image5.png';
-import ring8 from '../assets/ring/image8.png';
+// Ring images - using public folder paths
+const ring1 = '/assets/ring/image1.png';
+const ring2 = '/assets/ring/image2.png';
+const ring5 = '/assets/ring/image5.png';
+const ring8 = '/assets/ring/image8.png';
 
-// Import other ring props images
-import otherR1 from '../assets/ring/otherR1.png';
-import otherR2 from '../assets/ring/otherR2.png';
-import otherR3 from '../assets/ring/otherR3.png';
-import otherR4 from '../assets/ring/otherR4.png';
+// Other ring props images
+const otherR1 = '/assets/ring/otherR1.png';
+const otherR2 = '/assets/ring/otherR2.png';
+const otherR3 = '/assets/ring/otherR3.png';
+const otherR4 = '/assets/ring/otherR4.png';
 
 const categories = {
   'ring-sets': {

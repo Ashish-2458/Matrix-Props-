@@ -3,14 +3,14 @@ import { motion, AnimatePresence } from 'framer-motion';
 import ProductGrid from '../components/ProductGrid';
 import '../styles/CategoryPage.css';
 
-// Import chain images
-import chain1 from '../assets/chains/c1.jpeg';
-import chain2 from '../assets/chains/c2.jpeg';
-import chain3 from '../assets/chains/c3.png';
-import chain4 from '../assets/chains/c4.jpeg';
-import chainImage from '../assets/chains/image.png';
-import chainImageC1 from '../assets/chains/imagec1.png';
-import chainImageC2 from '../assets/chains/imagec2.png';
+// Chain images - using public folder paths
+const chain1 = '/assets/chains/c1.jpeg';
+const chain2 = '/assets/chains/c2.jpeg';
+const chain3 = '/assets/chains/c3.png';
+const chain4 = '/assets/chains/c4.jpeg';
+const chainImage = '/assets/chains/image.png';
+const chainImageC1 = '/assets/chains/imagec1.png';
+const chainImageC2 = '/assets/chains/imagec2.png';
 
 const categories = {
   'chain-props': {
@@ -131,7 +131,7 @@ const Chains = () => {
 
   return (
     <div className="category-page">
-      <motion.h1 
+      <motion.h1
         className="page-title"
         initial={{ opacity: 0, y: -20 }}
         animate={{ opacity: 1, y: 0 }}
@@ -162,7 +162,7 @@ const Chains = () => {
           exit={{ opacity: 0, scale: 0.95 }}
           transition={{ duration: 0.5 }}
         >
-          <ProductGrid 
+          <ProductGrid
             products={categories[activeCategory].products}
             animation="cascade"
             useFlipCard={false}

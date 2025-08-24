@@ -2,22 +2,22 @@ import { useState } from 'react';
 import { motion } from 'framer-motion';
 import '../styles/CategoryPage.css';
 
-// Import all matrix props images
-import image1 from '../assets/other props/image.png';
-import image2 from '../assets/other props/image1.png';
-import image3 from '../assets/other props/image2.png';
-import image4 from '../assets/other props/image3.png';
-import image5 from '../assets/other props/image4.png';
-import image6 from '../assets/other props/image5.png';
-import image7 from '../assets/other props/image6.png';
-import image8 from '../assets/other props/image7.png';
-import image9 from '../assets/other props/image8.png';
-import image10 from '../assets/other props/image9.png';
-import image11 from '../assets/other props/image10.png';
-import image12 from '../assets/other props/image-removebg-preview (12).png';
-import image13 from '../assets/other props/image-removebg-preview (14).png';
-import image14 from '../assets/other props/Luxury Jewellery Store Counter Top Pu Leather Jewelry Display Sets.jpeg';
-import image15 from '../assets/other props/Vanlocy Pink Jewelry Display Set Stand Custom For Counter Showcase Ring Bust Necklace Bracelet Bead Jewelry Display Cabiner.jpeg';
+// Matrix props images - using public folder paths
+const image1 = '/assets/other props/image.png';
+const image2 = '/assets/other props/image1.png';
+const image3 = '/assets/other props/image2.png';
+const image4 = '/assets/other props/image3.png';
+const image5 = '/assets/other props/image4.png';
+const image6 = '/assets/other props/image5.png';
+const image7 = '/assets/other props/image6.png';
+const image8 = '/assets/other props/image7.png';
+const image9 = '/assets/other props/image8.png';
+const image10 = '/assets/other props/image9.png';
+const image11 = '/assets/other props/image10.png';
+const image12 = '/assets/other props/image-removebg-preview (12).png';
+const image13 = '/assets/other props/image-removebg-preview (14).png';
+const image14 = '/assets/other props/Luxury Jewellery Store Counter Top Pu Leather Jewelry Display Sets.jpeg';
+const image15 = '/assets/other props/Vanlocy Pink Jewelry Display Set Stand Custom For Counter Showcase Ring Bust Necklace Bracelet Bead Jewelry Display Cabiner.jpeg';
 
 const matrixProps = [
   {

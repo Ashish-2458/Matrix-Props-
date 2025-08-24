@@ -4,16 +4,16 @@ import ProductGrid from '../components/ProductGrid';
 import '../styles/CategoryPage.css';
 import '../styles/ImageGallery.css';
 
-// Import earring images
-import earring1 from '../assets/earing/image1.1.png';
-import earring2 from '../assets/earing/imagee1.png';
-import earring3 from '../assets/earing/image1.2.png';
-import earring4 from '../assets/earing/imagee2.png';
-// New: other earring props (gallery only)
-import otherE4 from '../assets/earing/otherE4.png';
-import otherE5 from '../assets/earing/otherE5.png';
-import othereE2 from '../assets/earing/othereE2.png';
-import otherearing1 from '../assets/earing/otherearing1.png';
+// Earring images - using public folder paths
+const earring1 = '/assets/earing/image1.1.png';
+const earring2 = '/assets/earing/imagee1.png';
+const earring3 = '/assets/earing/image1.2.png';
+const earring4 = '/assets/earing/imagee2.png';
+// Other earring props (gallery only)
+const otherE4 = '/assets/earing/otherE4.png';
+const otherE5 = '/assets/earing/otherE5.png';
+const othereE2 = '/assets/earing/othereE2.png';
+const otherearing1 = '/assets/earing/otherearing1.png';
 
 const categories = {
   'earring-props': {

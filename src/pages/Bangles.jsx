@@ -4,17 +4,17 @@ import ProductGrid from '../components/ProductGrid';
 import '../styles/CategoryPage.css';
 import '../styles/ImageGallery.css';
 
-// Import bangle images
-import bangle1 from '../assets/bangles/image3.png';
-import bangle2 from '../assets/bangles/image4.png';
-import bangle3 from '../assets/bangles/image6.png';
-import bangle4 from '../assets/bangles/image9.png';
+// Bangle images - using public folder paths
+const bangle1 = '/assets/bangles/image3.png';
+const bangle2 = '/assets/bangles/image4.png';
+const bangle3 = '/assets/bangles/image6.png';
+const bangle4 = '/assets/bangles/image9.png';
 
-// Import other bangle props images
-import otherB1 from '../assets/bangles/otherB1.jpeg';
-import otherB2 from '../assets/bangles/otherB2.jpeg';
-import otherB3 from '../assets/bangles/otherB3.jpeg';
-import otherB4 from '../assets/bangles/otherB4.jpeg';
+// Other bangle props images
+const otherB1 = '/assets/bangles/otherB1.jpeg';
+const otherB2 = '/assets/bangles/otherB2.jpeg';
+const otherB3 = '/assets/bangles/otherB3.jpeg';
+const otherB4 = '/assets/bangles/otherB4.jpeg';
 
 const categories = {
   'bangle-props': {
